@@ -88,6 +88,7 @@ export default function Home() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [themeToggleFloating, setThemeToggleFloating] = useState(false);
   const [testimonialPage, setTestimonialPage] = useState(1);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("portfolio-theme-v2");
@@ -115,6 +116,32 @@ export default function Home() {
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [selectedJourney]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    const desktopQuery = window.matchMedia("(min-width: 1101px)");
+    const closeOnDesktopWidth = () => {
+      if (desktopQuery.matches) setMobileMenuOpen(false);
+    };
+    document.body.classList.add("mobile-nav-open");
+    window.addEventListener("keydown", closeOnEscape);
+    desktopQuery.addEventListener("change", closeOnDesktopWidth);
+    return () => {
+      document.body.classList.remove("mobile-nav-open");
+      window.removeEventListener("keydown", closeOnEscape);
+      desktopQuery.removeEventListener("change", closeOnDesktopWidth);
+    };
+  }, [mobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    // Drop the scroll lock synchronously so the browser's native anchor-jump
+    // (triggered right after this handler returns) can actually scroll.
+    document.body.classList.remove("mobile-nav-open");
+    setMobileMenuOpen(false);
+  };
 
   const toggleTheme = () => {
     setTheme(current => {
@@ -159,9 +186,21 @@ export default function Home() {
           <button className={`theme-toggle${themeToggleFloating ? " is-floating" : ""}`} type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "light" ? "Emerge" : "Territory"} palette`} aria-pressed={theme === "dark"}>
             <span className="theme-icon" aria-hidden="true">{theme === "light" ? "◐" : "☀"}</span><span className="theme-label">{theme === "light" ? "Emerge" : "Territory"}</span>
           </button>
+          <button className="menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="mobile-nav" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} onClick={() => setMobileMenuOpen(open => !open)}>
+            <span className="menu-toggle-bars" aria-hidden="true"><i /><i /><i /></span>
+          </button>
           <a className="nav-cta" href="mailto:namikazeprashil@gmail.com">Let&apos;s talk</a>
         </nav>
       </header>
+
+      <div className={`mobile-nav-overlay${mobileMenuOpen ? " is-open" : ""}`} onClick={closeMobileMenu} aria-hidden="true" />
+      <nav id="mobile-nav" className={`mobile-nav${mobileMenuOpen ? " is-open" : ""}`} aria-label="Mobile section navigation" aria-hidden={!mobileMenuOpen}>
+        <a href="#experience" tabIndex={mobileMenuOpen ? undefined : -1} onClick={closeMobileMenu}>Experience</a>
+        <a href="#skills" tabIndex={mobileMenuOpen ? undefined : -1} onClick={closeMobileMenu}>Skills</a>
+        <a href="#satisfaction" tabIndex={mobileMenuOpen ? undefined : -1} onClick={closeMobileMenu}>Feedback</a>
+        <a href="#credentials" tabIndex={mobileMenuOpen ? undefined : -1} onClick={closeMobileMenu}>Credentials</a>
+        <a href="#about" tabIndex={mobileMenuOpen ? undefined : -1} onClick={closeMobileMenu}>About</a>
+      </nav>
 
       <section className="hero" id="top">
         <div className="hero-copy">

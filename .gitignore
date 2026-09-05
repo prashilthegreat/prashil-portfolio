@@ -37,4 +37,9 @@ yarn-error.log*
 /dist/
 /.wrangler/
 /outputs/
+/output/
+/tmp/
 /work/
+
+# local handoff notes, not tracked in repo
+/CLAUDE_HANDOFF.md
