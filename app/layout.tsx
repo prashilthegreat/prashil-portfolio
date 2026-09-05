@@ -3,24 +3,58 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prashilkoirala.com.np"),
-  title: "Prashil Koirala | User & Endpoint Support",
-  description: "Darwin-based user and endpoint support technician focused on dependable Microsoft-first support, clear communication, and reliable outcomes.",
+  title: "Prashil Koirala | ICT Support Engineer in Darwin",
+  description: "Prashil Koirala is an ICT Support Engineer in Darwin specialising in Microsoft 365, Entra ID, Intune, endpoint administration, identity, remote support, and systems troubleshooting.",
+  keywords: [
+    "Prashil Koirala",
+    "ICT Support Engineer Darwin",
+    "Microsoft 365 support Darwin",
+    "endpoint administration",
+    "Microsoft Entra ID",
+    "Microsoft Intune",
+    "IT support Northern Territory",
+  ],
+  authors: [{ name: "Prashil Koirala", url: "https://prashilkoirala.com.np" }],
+  creator: "Prashil Koirala",
   alternates: { canonical: "/" },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: "/favicon.svg" },
-  openGraph: { title: "Prashil Koirala", description: "Calm user support. Reliable endpoints.", images: ["/og.png"] },
-  twitter: { card: "summary_large_image", title: "Prashil Koirala", description: "Calm user support. Reliable endpoints.", images: ["/og.png"] },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: "Prashil Koirala",
+    title: "Prashil Koirala | ICT Support Engineer in Darwin",
+    description: "Microsoft 365, identity, endpoint administration, and remote ICT support across Darwin and the Northern Territory.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Prashil Koirala - ICT Support Engineer in Darwin" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Prashil Koirala | ICT Support Engineer in Darwin",
+    description: "Microsoft 365, identity, endpoint administration, and remote ICT support across Darwin and the Northern Territory.",
+    images: ["/og.png"],
+  },
+  robots: { index: true, follow: true },
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://prashilkoirala.com.np/#person",
   name: "Prashil Koirala",
-  jobTitle: "User & Endpoint Support Technician",
+  jobTitle: "ICT Support Engineer",
   url: "https://prashilkoirala.com.np",
   image: "https://prashilkoirala.com.np/og.png",
+  description: "ICT Support Engineer in Darwin specialising in Microsoft 365, identity, endpoint administration, remote support, and systems troubleshooting.",
   worksFor: { "@type": "Organization", name: "Emerge IT" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Charles Darwin University" },
+    { "@type": "CollegeOrUniversity", name: "Tribhuvan University" },
+  ],
   address: { "@type": "PostalAddress", addressLocality: "Darwin", addressRegion: "NT", addressCountry: "AU" },
-  sameAs: ["https://www.linkedin.com/in/prashil-koirala-847777a0/"],
+  knowsAbout: ["Microsoft 365", "Microsoft Entra ID", "Microsoft Intune", "Exchange Online", "Active Directory", "Endpoint administration", "Remote ICT support"],
+  sameAs: [
+    "https://www.linkedin.com/in/prashil-koirala-847777a0/",
+    "https://about.me/prashil_koirala",
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -206,7 +206,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> Darwin, Australia</p>
           <h1>Calm user support.<br /><em>Reliable endpoints.</em></h1>
-          <p className="intro">I&apos;m Prashil Koirala — a user and endpoint support technician helping people stay productive across their devices, accounts, Microsoft 365 services, and everyday connectivity. I bring patient troubleshooting, clear communication, and dependable follow-through to every request.</p>
+          <p className="intro">I&apos;m Prashil Koirala — an ICT Support Engineer in Darwin helping people stay productive across their devices, accounts, Microsoft 365 services, identity, and everyday connectivity. I provide practical on-site and remote support across Darwin and regional Northern Territory, with patient troubleshooting, clear communication, and dependable follow-through.</p>
           <div className="hero-actions">
             <a className="button primary" href="#experience">Explore my work <span>↘</span></a>
             <a className="button text" href={resumeHref} target="_blank" rel="noreferrer">View résumé ↗</a>
@@ -230,7 +230,7 @@ export default function Home() {
         <div className="timeline">
           <article className="job featured">
             <div className="job-topline"><span>01 / CURRENT CHAPTER</span><span>FEB 2026 — NOW</span></div>
-            <div className="job-content"><p className="company">Emerge IT</p><h3>User &amp; Endpoint<br />Support Technician</h3><p>Supporting users and endpoints across Darwin and remote East Arnhem Land communities with practical troubleshooting, clear communication, and a focus on keeping essential work moving.</p></div>
+            <div className="job-content"><p className="company">Emerge IT</p><h3>ICT Support<br />Engineer</h3><p>Supporting users and endpoints across Darwin and remote East Arnhem Land communities with practical troubleshooting, clear communication, and a focus on keeping essential work moving.</p></div>
             <div className="job-tags" aria-label="Role focus"><span>Endpoint care</span><span>Microsoft 365</span><span>Remote support</span><span>Site deployments</span></div>
           </article>
           <article className="job">
